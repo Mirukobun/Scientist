@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://cn0w4y6fds5po"]
+
+[ext_resource type="Script" uid="uid://xfydbl8e87m7" path="res://scripts/main_menu.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bfaomqj3u33ve" path="res://assets/map/dirt.png" id="2_dirt"]
+[ext_resource type="Texture2D" uid="uid://bcpk63xkoxawh" path="res://assets/ui/btn_play.png" id="3_play"]
+[ext_resource type="Texture2D" uid="uid://cpdyl0nkp6f37" path="res://assets/ui/btn_quit.png" id="4_quit"]
+
+[node name="Game" type="Control" unique_id=1965264845]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="." unique_id=98252672]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_dirt")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Center" type="VBoxContainer" parent="." unique_id=1565962149]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -150.0
+offset_right = 300.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 60
+alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Center" unique_id=1350804443]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="PlayButton" type="TextureButton" parent="Center/Buttons" unique_id=1182362902]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture_normal = ExtResource("3_play")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="QuitButton" type="TextureButton" parent="Center/Buttons" unique_id=1963318791]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture_normal = ExtResource("4_quit")
+ignore_texture_size = true
+stretch_mode = 0
