@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/game.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/map/dirt.png" id="2_dirt"]
@@ -6,6 +6,13 @@
 [ext_resource type="PackedScene" path="res://scenes/coin.tscn" id="4_coin"]
 [ext_resource type="PackedScene" path="res://scenes/armor.tscn" id="5_armor"]
 [ext_resource type="PackedScene" path="res://scenes/rock.tscn" id="6_rock"]
+[ext_resource type="PackedScene" path="res://scenes/dragon.tscn" id="7_dragon"]
+[ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="8_portal"]
+[ext_resource type="Texture2D" path="res://assets/tile_assets.png" id="9_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_clock"]
+atlas = ExtResource("9_sheet")
+region = Rect2(62, 170, 66, 82)
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_script")
@@ -21,41 +28,47 @@ stretch_mode = 1
 [node name="Rocks" type="Node2D" parent="."]
 
 [node name="Rock1" parent="Rocks" instance=ExtResource("6_rock")]
-position = Vector2(640, 340)
+position = Vector2(380, 180)
 
 [node name="Rock2" parent="Rocks" instance=ExtResource("6_rock")]
-position = Vector2(380, 260)
+position = Vector2(420, 560)
 
 [node name="Rock3" parent="Rocks" instance=ExtResource("6_rock")]
-position = Vector2(880, 480)
+position = Vector2(900, 170)
 
 [node name="Rock4" parent="Rocks" instance=ExtResource("6_rock")]
-position = Vector2(1120, 220)
+position = Vector2(880, 570)
 
 [node name="Coins" type="Node2D" parent="."]
 
 [node name="Coin1" parent="Coins" instance=ExtResource("4_coin")]
-position = Vector2(260, 160)
+position = Vector2(240, 120)
 
 [node name="Coin2" parent="Coins" instance=ExtResource("4_coin")]
-position = Vector2(500, 460)
+position = Vector2(560, 470)
 
 [node name="Coin3" parent="Coins" instance=ExtResource("4_coin")]
-position = Vector2(900, 200)
+position = Vector2(760, 250)
 
 [node name="Coin4" parent="Coins" instance=ExtResource("4_coin")]
-position = Vector2(1100, 580)
+position = Vector2(1050, 620)
 
 [node name="Armors" type="Node2D" parent="."]
 
 [node name="Armor1" parent="Armors" instance=ExtResource("5_armor")]
-position = Vector2(180, 560)
+position = Vector2(220, 600)
 
 [node name="Armor2" parent="Armors" instance=ExtResource("5_armor")]
-position = Vector2(760, 120)
+position = Vector2(1040, 110)
+
+[node name="Dragon" parent="." instance=ExtResource("7_dragon")]
+position = Vector2(640, 360)
+
+[node name="Portal" parent="." instance=ExtResource("8_portal")]
+position = Vector2(1200, 360)
 
 [node name="Scientist" parent="." instance=ExtResource("3_scientist")]
-position = Vector2(640, 620)
+position = Vector2(90, 360)
 
 [node name="Info" type="Label" parent="."]
 offset_left = 20.0
@@ -67,3 +80,36 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 22
 text = "Left click: walk   |   Right click: stop   |   Esc: menu"
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="ClockBox" type="HBoxContainer" parent="HUD"]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -180.0
+offset_top = 10.0
+offset_right = -20.0
+offset_bottom = 70.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="ClockIcon" type="TextureRect" parent="HUD/ClockBox"]
+custom_minimum_size = Vector2(48, 60)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_clock")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TimeLabel" type="Label" parent="HUD/ClockBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 40
+text = "30"
+vertical_alignment = 1

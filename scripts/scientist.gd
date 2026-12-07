@@ -10,6 +10,9 @@ extends CharacterBody2D
 var target := Vector2.ZERO
 var moving := false
 
+# The animated picture of the scientist ("idle" and "run" animations).
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+
 
 # Called when a mouse click (or other input) happens.
 func _unhandled_input(event: InputEvent) -> void:
@@ -25,19 +28,28 @@ func _unhandled_input(event: InputEvent) -> void:
 
 # Runs every physics frame (60 times per second). Does the actual movement.
 func _physics_process(_delta: float) -> void:
-	if not moving:
-		return
-
 	# Close enough to the target? Then stop.
-	if global_position.distance_to(target) < 5.0:
+	if moving and global_position.distance_to(target) < 5.0:
 		moving = false
-		return
 
-	# Point toward the target and walk. move_and_slide() handles collisions,
-	# so the scientist cannot walk through rocks.
-	velocity = global_position.direction_to(target) * speed
-	move_and_slide()
+	if moving:
+		# Point toward the target and walk. move_and_slide() handles collisions,
+		# so the scientist cannot walk through rocks.
+		velocity = global_position.direction_to(target) * speed
+		move_and_slide()
 
-	# If we bumped into something solid (a rock), stop walking.
-	if get_slide_collision_count() > 0:
-		moving = false
+		# If we bumped into something solid (a rock), stop walking.
+		if get_slide_collision_count() > 0:
+			moving = false
+
+	_update_animation()
+
+
+# Picks the right animation and which way the scientist faces.
+func _update_animation() -> void:
+	if moving:
+		sprite.play("run")
+		# The drawings face right, so mirror them when walking left.
+		sprite.flip_h = velocity.x < 0
+	else:
+		sprite.play("idle")

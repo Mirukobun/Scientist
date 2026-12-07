@@ -1,9 +1,11 @@
-# Something the scientist can pick up (coin, armor, ...).
-# Shared by every pickup scene; each one sets its own item_name in the Inspector.
+# Something the scientist can touch (coin, armor, portal, ...).
+# Shared by every such scene; each one sets its own values in the Inspector.
 extends Area2D
 
-# Name printed in the log when picked up.
+# Name printed in the log when touched.
 @export var item_name := "item"
+# Should it disappear after being touched? (Coins yes, the portal no.)
+@export var remove_on_touch := true
 
 
 # Runs once when the pickup appears in the level.
@@ -18,7 +20,8 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 
 	# For now the "effect" is just a log message. Real effects come later.
-	print("Picked up: ", item_name)
+	print("Touched: ", item_name)
 
-	# Remove the pickup from the level.
-	queue_free()
+	# Remove it from the level.
+	if remove_on_touch:
+		queue_free()
