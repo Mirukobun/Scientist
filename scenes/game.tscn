@@ -1,14 +1,69 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/game.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/map/dirt.png" id="2_dirt"]
+[ext_resource type="PackedScene" path="res://scenes/scientist.tscn" id="3_scientist"]
+[ext_resource type="PackedScene" path="res://scenes/coin.tscn" id="4_coin"]
+[ext_resource type="PackedScene" path="res://scenes/armor.tscn" id="5_armor"]
+[ext_resource type="PackedScene" path="res://scenes/rock.tscn" id="6_rock"]
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_script")
 
+[node name="Background" type="TextureRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("2_dirt")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Rocks" type="Node2D" parent="."]
+
+[node name="Rock1" parent="Rocks" instance=ExtResource("6_rock")]
+position = Vector2(640, 340)
+
+[node name="Rock2" parent="Rocks" instance=ExtResource("6_rock")]
+position = Vector2(380, 260)
+
+[node name="Rock3" parent="Rocks" instance=ExtResource("6_rock")]
+position = Vector2(880, 480)
+
+[node name="Rock4" parent="Rocks" instance=ExtResource("6_rock")]
+position = Vector2(1120, 220)
+
+[node name="Coins" type="Node2D" parent="."]
+
+[node name="Coin1" parent="Coins" instance=ExtResource("4_coin")]
+position = Vector2(260, 160)
+
+[node name="Coin2" parent="Coins" instance=ExtResource("4_coin")]
+position = Vector2(500, 460)
+
+[node name="Coin3" parent="Coins" instance=ExtResource("4_coin")]
+position = Vector2(900, 200)
+
+[node name="Coin4" parent="Coins" instance=ExtResource("4_coin")]
+position = Vector2(1100, 580)
+
+[node name="Armors" type="Node2D" parent="."]
+
+[node name="Armor1" parent="Armors" instance=ExtResource("5_armor")]
+position = Vector2(180, 560)
+
+[node name="Armor2" parent="Armors" instance=ExtResource("5_armor")]
+position = Vector2(760, 120)
+
+[node name="Scientist" parent="." instance=ExtResource("3_scientist")]
+position = Vector2(640, 620)
+
 [node name="Info" type="Label" parent="."]
-offset_left = 40.0
-offset_top = 40.0
-offset_right = 640.0
-offset_bottom = 100.0
-theme_override_font_sizes/font_size = 32
-text = "Game goes here (Esc = back to menu)"
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 700.0
+offset_bottom = 50.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "Left click: walk   |   Right click: stop   |   Esc: menu"
