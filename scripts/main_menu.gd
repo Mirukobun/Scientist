@@ -15,9 +15,6 @@ func _ready() -> void:
 	play_button.pressed.connect(_on_play_pressed)
 	quit_button.pressed.connect(_on_quit_pressed)
 
-	# Give Play keyboard focus so pressing Enter/Space starts the game too.
-	play_button.grab_focus()
-
 
 # Play: switch from the menu to the game scene.
 func _on_play_pressed() -> void:

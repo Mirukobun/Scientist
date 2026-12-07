@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://scripts/game.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/map/dirt.png" id="2_dirt"]
@@ -9,6 +9,9 @@
 [ext_resource type="PackedScene" path="res://scenes/dragon.tscn" id="7_dragon"]
 [ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="8_portal"]
 [ext_resource type="Texture2D" path="res://assets/tile_assets.png" id="9_sheet"]
+[ext_resource type="Texture2D" path="res://assets/map/dark_dirt.png" id="10_dark_dirt"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_restart.png" id="11_restart"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_quit.png" id="12_quit"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_clock"]
 atlas = ExtResource("9_sheet")
@@ -113,3 +116,84 @@ theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 40
 text = "30"
 vertical_alignment = 1
+
+[node name="EndDialog" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 2
+visible = false
+
+[node name="Dim" type="ColorRect" parent="EndDialog"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Box" type="Control" parent="EndDialog"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -170.0
+offset_right = 300.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="EndDialog/Box"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_dark_dirt")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="VBox" type="VBoxContainer" parent="EndDialog/Box"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="EndMessage" type="Label" parent="EndDialog/Box/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 36
+text = "Game over"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="EndDialog/Box/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="RestartButton" type="TextureButton" parent="EndDialog/Box/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture_normal = ExtResource("11_restart")
+focus_mode = 0
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="MenuButton" type="TextureButton" parent="EndDialog/Box/VBox/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture_normal = ExtResource("12_quit")
+focus_mode = 0
+ignore_texture_size = true
+stretch_mode = 0

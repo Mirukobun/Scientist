@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3]
 
-[ext_resource type="Script" path="res://scripts/pickup.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/portal.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/tile_assets.png" id="2_sheet"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_portal"]
@@ -12,8 +12,6 @@ size = Vector2(60, 170)
 
 [node name="Portal" type="Area2D"]
 script = ExtResource("1_script")
-item_name = "portal"
-remove_on_touch = false
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = SubResource("AtlasTexture_portal")

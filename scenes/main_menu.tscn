@@ -51,6 +51,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 texture_normal = ExtResource("3_play")
+focus_mode = 0
 ignore_texture_size = true
 stretch_mode = 0
 
@@ -59,5 +60,6 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 texture_normal = ExtResource("4_quit")
+focus_mode = 0
 ignore_texture_size = true
 stretch_mode = 0

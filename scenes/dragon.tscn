@@ -1,19 +1,27 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/dragon.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/characters/dragon.png" id="2_sheet"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sleep0"]
 atlas = ExtResource("2_sheet")
-region = Rect2(0, 20, 480, 220)
+region = Rect2(0, 22, 480, 220)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sleep1"]
 atlas = ExtResource("2_sheet")
-region = Rect2(512, 20, 480, 220)
+region = Rect2(512, 22, 480, 220)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sleep2"]
 atlas = ExtResource("2_sheet")
-region = Rect2(1024, 20, 480, 220)
+region = Rect2(1024, 22, 480, 220)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_half_awake"]
+atlas = ExtResource("2_sheet")
+region = Rect2(512, 276, 480, 220)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_awake"]
+atlas = ExtResource("2_sheet")
+region = Rect2(1024, 276, 480, 220)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_dragon"]
 animations = [{
@@ -30,6 +38,22 @@ animations = [{
 "loop": true,
 "name": &"sleep",
 "speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_half_awake")
+}],
+"loop": false,
+"name": &"half_awake",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_awake")
+}],
+"loop": false,
+"name": &"awake",
+"speed": 1.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
