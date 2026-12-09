@@ -1,26 +1,59 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene format=3 uid="uid://bibrwq2gc5fhf"]
 
-[ext_resource type="Script" path="res://scripts/game.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/map/dirt.png" id="2_dirt"]
+[ext_resource type="Script" uid="uid://dsu3hwx6mq5po" path="res://scripts/game.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bfaomqj3u33ve" path="res://assets/map/dirt.png" id="2_dirt"]
 [ext_resource type="PackedScene" path="res://scenes/scientist.tscn" id="3_scientist"]
 [ext_resource type="PackedScene" path="res://scenes/coin.tscn" id="4_coin"]
 [ext_resource type="PackedScene" path="res://scenes/armor.tscn" id="5_armor"]
 [ext_resource type="PackedScene" path="res://scenes/rock.tscn" id="6_rock"]
 [ext_resource type="PackedScene" path="res://scenes/dragon.tscn" id="7_dragon"]
 [ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="8_portal"]
-[ext_resource type="Texture2D" path="res://assets/tile_assets.png" id="9_sheet"]
-[ext_resource type="Texture2D" path="res://assets/map/dark_dirt.png" id="10_dark_dirt"]
-[ext_resource type="Texture2D" path="res://assets/ui/btn_restart.png" id="11_restart"]
-[ext_resource type="Texture2D" path="res://assets/ui/btn_quit.png" id="12_quit"]
+[ext_resource type="Texture2D" uid="uid://nv7a05f8qnpp" path="res://assets/tile_assets.png" id="9_sheet"]
+[ext_resource type="Texture2D" uid="uid://tcwqhwinaegx" path="res://assets/map/dark_dirt.png" id="10_dark_dirt"]
+[ext_resource type="Texture2D" uid="uid://c0iyqacw6s5ua" path="res://assets/ui/btn_restart.png" id="11_restart"]
+[ext_resource type="Texture2D" uid="uid://cpdyl0nkp6f37" path="res://assets/ui/btn_quit.png" id="12_quit"]
+[ext_resource type="Texture2D" uid="uid://cqqtab85n3h8" path="res://assets/tile_assets2.png" id="13_sheet2"]
+[ext_resource type="Texture2D" uid="uid://bcpk63xkoxawh" path="res://assets/ui/btn_play.png" id="14_play"]
+[ext_resource type="Texture2D" uid="uid://cd88jclv1t88q" path="res://assets/tile_assets3.png" id="15_sheet3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_win"]
+atlas = ExtResource("15_sheet3")
+region = Rect2(468, 62, 222, 188)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lose"]
+atlas = ExtResource("15_sheet3")
+region = Rect2(18, 26, 284, 220)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_clock"]
 atlas = ExtResource("9_sheet")
 region = Rect2(62, 170, 66, 82)
 
-[node name="Game" type="Node2D"]
-script = ExtResource("1_script")
+[sub_resource type="AtlasTexture" id="AtlasTexture_left_mouse"]
+atlas = ExtResource("13_sheet2")
+region = Rect2(448, 38, 64, 86)
 
-[node name="Background" type="TextureRect" parent="."]
+[sub_resource type="AtlasTexture" id="AtlasTexture_equals"]
+atlas = ExtResource("13_sheet2")
+region = Rect2(388, 80, 57, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_go"]
+atlas = ExtResource("13_sheet2")
+region = Rect2(580, 32, 64, 94)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_right_mouse"]
+atlas = ExtResource("13_sheet2")
+region = Rect2(512, 38, 64, 86)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stop"]
+atlas = ExtResource("13_sheet2")
+region = Rect2(642, 24, 48, 100)
+
+[node name="Game" type="Node2D" unique_id=1523420056]
+script = ExtResource("1_script")
+win_texture = SubResource("AtlasTexture_win")
+lose_texture = SubResource("AtlasTexture_lose")
+
+[node name="Background" type="TextureRect" parent="." unique_id=741579542]
 offset_right = 1280.0
 offset_bottom = 720.0
 mouse_filter = 2
@@ -28,66 +61,54 @@ texture = ExtResource("2_dirt")
 expand_mode = 1
 stretch_mode = 1
 
-[node name="Rocks" type="Node2D" parent="."]
+[node name="Rocks" type="Node2D" parent="." unique_id=2146834590]
 
-[node name="Rock1" parent="Rocks" instance=ExtResource("6_rock")]
+[node name="Rock1" parent="Rocks" unique_id=629106884 instance=ExtResource("6_rock")]
 position = Vector2(380, 180)
 
-[node name="Rock2" parent="Rocks" instance=ExtResource("6_rock")]
+[node name="Rock2" parent="Rocks" unique_id=1347753865 instance=ExtResource("6_rock")]
 position = Vector2(420, 560)
 
-[node name="Rock3" parent="Rocks" instance=ExtResource("6_rock")]
+[node name="Rock3" parent="Rocks" unique_id=995742000 instance=ExtResource("6_rock")]
 position = Vector2(900, 170)
 
-[node name="Rock4" parent="Rocks" instance=ExtResource("6_rock")]
+[node name="Rock4" parent="Rocks" unique_id=386210235 instance=ExtResource("6_rock")]
 position = Vector2(880, 570)
 
-[node name="Coins" type="Node2D" parent="."]
+[node name="Coins" type="Node2D" parent="." unique_id=2016201372]
 
-[node name="Coin1" parent="Coins" instance=ExtResource("4_coin")]
+[node name="Coin1" parent="Coins" unique_id=2093330816 instance=ExtResource("4_coin")]
 position = Vector2(240, 120)
 
-[node name="Coin2" parent="Coins" instance=ExtResource("4_coin")]
+[node name="Coin2" parent="Coins" unique_id=1924193691 instance=ExtResource("4_coin")]
 position = Vector2(560, 470)
 
-[node name="Coin3" parent="Coins" instance=ExtResource("4_coin")]
+[node name="Coin3" parent="Coins" unique_id=1222520026 instance=ExtResource("4_coin")]
 position = Vector2(760, 250)
 
-[node name="Coin4" parent="Coins" instance=ExtResource("4_coin")]
+[node name="Coin4" parent="Coins" unique_id=1034277500 instance=ExtResource("4_coin")]
 position = Vector2(1050, 620)
 
-[node name="Armors" type="Node2D" parent="."]
+[node name="Armors" type="Node2D" parent="." unique_id=277555353]
 
-[node name="Armor1" parent="Armors" instance=ExtResource("5_armor")]
+[node name="Armor1" parent="Armors" unique_id=1068953280 instance=ExtResource("5_armor")]
 position = Vector2(220, 600)
 
-[node name="Armor2" parent="Armors" instance=ExtResource("5_armor")]
+[node name="Armor2" parent="Armors" unique_id=800863785 instance=ExtResource("5_armor")]
 position = Vector2(1040, 110)
 
-[node name="Dragon" parent="." instance=ExtResource("7_dragon")]
+[node name="Dragon" parent="." unique_id=1073198729 instance=ExtResource("7_dragon")]
 position = Vector2(640, 360)
 
-[node name="Portal" parent="." instance=ExtResource("8_portal")]
+[node name="Portal" parent="." unique_id=809313935 instance=ExtResource("8_portal")]
 position = Vector2(1200, 360)
 
-[node name="Scientist" parent="." instance=ExtResource("3_scientist")]
+[node name="Scientist" parent="." unique_id=197355223 instance=ExtResource("3_scientist")]
 position = Vector2(90, 360)
 
-[node name="Info" type="Label" parent="."]
-offset_left = 20.0
-offset_top = 10.0
-offset_right = 700.0
-offset_bottom = 50.0
-mouse_filter = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 22
-text = "Left click: walk   |   Right click: stop   |   Esc: menu"
+[node name="HUD" type="CanvasLayer" parent="." unique_id=949084362]
 
-[node name="HUD" type="CanvasLayer" parent="."]
-
-[node name="ClockBox" type="HBoxContainer" parent="HUD"]
-layout_mode = 3
+[node name="ClockBox" type="HBoxContainer" parent="HUD" unique_id=1759654412]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -100,7 +121,7 @@ mouse_filter = 2
 theme_override_constants/separation = 10
 alignment = 2
 
-[node name="ClockIcon" type="TextureRect" parent="HUD/ClockBox"]
+[node name="ClockIcon" type="TextureRect" parent="HUD/ClockBox" unique_id=1942039416]
 custom_minimum_size = Vector2(48, 60)
 layout_mode = 2
 mouse_filter = 2
@@ -108,7 +129,7 @@ texture = SubResource("AtlasTexture_clock")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="TimeLabel" type="Label" parent="HUD/ClockBox"]
+[node name="TimeLabel" type="Label" parent="HUD/ClockBox" unique_id=78749954]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -117,13 +138,10 @@ theme_override_font_sizes/font_size = 40
 text = "30"
 vertical_alignment = 1
 
-[node name="EndDialog" type="CanvasLayer" parent="."]
-process_mode = 3
+[node name="StartDialog" type="CanvasLayer" parent="." unique_id=1834871105]
 layer = 2
-visible = false
 
-[node name="Dim" type="ColorRect" parent="EndDialog"]
-layout_mode = 3
+[node name="Dim" type="ColorRect" parent="StartDialog" unique_id=2007595150]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -131,21 +149,21 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.6)
 
-[node name="Box" type="Control" parent="EndDialog"]
+[node name="Box" type="Control" parent="StartDialog" unique_id=679628559]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -300.0
-offset_top = -170.0
-offset_right = 300.0
-offset_bottom = 170.0
+offset_left = -230.0
+offset_top = -200.0
+offset_right = 230.0
+offset_bottom = 200.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Background" type="TextureRect" parent="EndDialog/Box"]
+[node name="Background" type="TextureRect" parent="StartDialog/Box" unique_id=91112591]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -156,7 +174,108 @@ texture = ExtResource("10_dark_dirt")
 expand_mode = 1
 stretch_mode = 1
 
-[node name="VBox" type="VBoxContainer" parent="EndDialog/Box"]
+[node name="VBox" type="VBoxContainer" parent="StartDialog/Box" unique_id=365334660]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="GoRow" type="HBoxContainer" parent="StartDialog/Box/VBox" unique_id=1216699820]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="LeftMouse" type="TextureRect" parent="StartDialog/Box/VBox/GoRow" unique_id=2145266479]
+layout_mode = 2
+texture = SubResource("AtlasTexture_left_mouse")
+stretch_mode = 5
+
+[node name="Equals" type="TextureRect" parent="StartDialog/Box/VBox/GoRow" unique_id=734190228]
+layout_mode = 2
+texture = SubResource("AtlasTexture_equals")
+stretch_mode = 5
+
+[node name="Go" type="TextureRect" parent="StartDialog/Box/VBox/GoRow" unique_id=1730645440]
+layout_mode = 2
+texture = SubResource("AtlasTexture_go")
+stretch_mode = 5
+
+[node name="StopRow" type="HBoxContainer" parent="StartDialog/Box/VBox" unique_id=1378148714]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="RightMouse" type="TextureRect" parent="StartDialog/Box/VBox/StopRow" unique_id=2066621636]
+layout_mode = 2
+texture = SubResource("AtlasTexture_right_mouse")
+stretch_mode = 5
+
+[node name="Equals" type="TextureRect" parent="StartDialog/Box/VBox/StopRow" unique_id=1429140037]
+layout_mode = 2
+texture = SubResource("AtlasTexture_equals")
+stretch_mode = 5
+
+[node name="Stop" type="TextureRect" parent="StartDialog/Box/VBox/StopRow" unique_id=622848460]
+layout_mode = 2
+texture = SubResource("AtlasTexture_stop")
+stretch_mode = 5
+
+[node name="StartRow" type="HBoxContainer" parent="StartDialog/Box/VBox" unique_id=722194191]
+layout_mode = 2
+alignment = 1
+
+[node name="StartButton" type="TextureButton" parent="StartDialog/Box/VBox/StartRow" unique_id=1652168671]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+focus_mode = 0
+texture_normal = ExtResource("14_play")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="EndDialog" type="CanvasLayer" parent="." unique_id=175440972]
+process_mode = 3
+layer = 2
+visible = false
+
+[node name="Dim" type="ColorRect" parent="EndDialog" unique_id=1686086969]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Box" type="Control" parent="EndDialog" unique_id=1576745652]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -190.0
+offset_right = 300.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="EndDialog/Box" unique_id=1524416303]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_dark_dirt")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="VBox" type="VBoxContainer" parent="EndDialog/Box" unique_id=1288487667]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -166,34 +285,33 @@ grow_vertical = 2
 theme_override_constants/separation = 30
 alignment = 1
 
-[node name="EndMessage" type="Label" parent="EndDialog/Box/VBox"]
+[node name="EndImage" type="TextureRect" parent="EndDialog/Box/VBox" unique_id=2827608]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 220)
 layout_mode = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 36
-text = "Game over"
-horizontal_alignment = 1
+size_flags_horizontal = 4
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Buttons" type="HBoxContainer" parent="EndDialog/Box/VBox"]
+[node name="Buttons" type="HBoxContainer" parent="EndDialog/Box/VBox" unique_id=718685911]
 layout_mode = 2
 theme_override_constants/separation = 40
 alignment = 1
 
-[node name="RestartButton" type="TextureButton" parent="EndDialog/Box/VBox/Buttons"]
+[node name="RestartButton" type="TextureButton" parent="EndDialog/Box/VBox/Buttons" unique_id=1763932072]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
-texture_normal = ExtResource("11_restart")
 focus_mode = 0
+texture_normal = ExtResource("11_restart")
 ignore_texture_size = true
 stretch_mode = 0
 
-[node name="MenuButton" type="TextureButton" parent="EndDialog/Box/VBox/Buttons"]
+[node name="MenuButton" type="TextureButton" parent="EndDialog/Box/VBox/Buttons" unique_id=621875353]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
-texture_normal = ExtResource("12_quit")
 focus_mode = 0
+texture_normal = ExtResource("12_quit")
 ignore_texture_size = true
 stretch_mode = 0

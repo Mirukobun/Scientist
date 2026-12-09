@@ -14,6 +14,13 @@ var moving := false
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 
+# Runs once when the scientist appears in the level.
+func _ready() -> void:
+	# Sounds in the level (like the dragon snoring) are heard from the scientist's
+	# position, so they get louder as the scientist walks closer.
+	$AudioListener2D.make_current()
+
+
 # Called when a mouse click (or other input) happens.
 func _unhandled_input(event: InputEvent) -> void:
 	# We only care about mouse buttons being pressed down.

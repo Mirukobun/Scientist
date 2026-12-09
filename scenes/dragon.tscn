@@ -1,7 +1,8 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/dragon.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/characters/dragon.png" id="2_sheet"]
+[ext_resource type="AudioStream" path="res://assets/audio/snoring.mp3" id="3_snore"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sleep0"]
 atlas = ExtResource("2_sheet")
@@ -74,6 +75,11 @@ autoplay = "sleep"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, 6)
 shape = SubResource("RectangleShape2D_body")
+
+[node name="Snore" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_snore")
+autoplay = true
+max_distance = 400.0
 
 [node name="TouchArea" type="Area2D" parent="."]
 
