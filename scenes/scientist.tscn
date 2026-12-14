@@ -1,7 +1,7 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene format=3 uid="uid://dposxl8h3wu5b"]
 
-[ext_resource type="Script" path="res://scripts/scientist.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/characters/scientist.png" id="2_sheet"]
+[ext_resource type="Script" uid="uid://dkdyfdaal65a1" path="res://scripts/scientist.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://b12p86wpg7rwq" path="res://assets/characters/scientist.png" id="2_sheet"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_idle0"]
 atlas = ExtResource("2_sheet")
@@ -66,7 +66,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_idle3")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 5.0
 }, {
@@ -92,26 +92,27 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_run6")
 }],
-"loop": true,
+"loop": 1,
 "name": &"run",
 "speed": 12.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
-radius = 20.0
+radius = 14.0
 height = 80.0
 
-[node name="Scientist" type="CharacterBody2D"]
+[node name="Scientist" type="CharacterBody2D" unique_id=944300315]
 motion_mode = 1
 script = ExtResource("1_script")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=158652966]
 scale = Vector2(0.6, 0.6)
 sprite_frames = SubResource("SpriteFrames_scientist")
 animation = &"idle"
 autoplay = "idle"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1147400592]
+position = Vector2(3, 0)
 shape = SubResource("CapsuleShape2D_body")
 
-[node name="AudioListener2D" type="AudioListener2D" parent="."]
+[node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1233823513]

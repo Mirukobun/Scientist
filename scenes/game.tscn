@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://dsu3hwx6mq5po" path="res://scripts/game.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://bfaomqj3u33ve" path="res://assets/map/dirt.png" id="2_dirt"]
-[ext_resource type="PackedScene" path="res://scenes/scientist.tscn" id="3_scientist"]
-[ext_resource type="PackedScene" path="res://scenes/coin.tscn" id="4_coin"]
+[ext_resource type="PackedScene" uid="uid://dposxl8h3wu5b" path="res://scenes/scientist.tscn" id="3_scientist"]
+[ext_resource type="PackedScene" uid="uid://5xnpgim4lbky" path="res://scenes/coin.tscn" id="4_coin"]
 [ext_resource type="PackedScene" path="res://scenes/armor.tscn" id="5_armor"]
-[ext_resource type="PackedScene" path="res://scenes/rock.tscn" id="6_rock"]
-[ext_resource type="PackedScene" path="res://scenes/dragon.tscn" id="7_dragon"]
+[ext_resource type="PackedScene" uid="uid://da431xbucj28t" path="res://scenes/rock.tscn" id="6_rock"]
+[ext_resource type="PackedScene" uid="uid://cov8s5n1sdydx" path="res://scenes/dragon.tscn" id="7_dragon"]
 [ext_resource type="PackedScene" path="res://scenes/portal.tscn" id="8_portal"]
 [ext_resource type="Texture2D" uid="uid://nv7a05f8qnpp" path="res://assets/tile_assets.png" id="9_sheet"]
 [ext_resource type="Texture2D" uid="uid://tcwqhwinaegx" path="res://assets/map/dark_dirt.png" id="10_dark_dirt"]
@@ -73,7 +73,7 @@ position = Vector2(420, 560)
 position = Vector2(900, 170)
 
 [node name="Rock4" parent="Rocks" unique_id=386210235 instance=ExtResource("6_rock")]
-position = Vector2(880, 570)
+position = Vector2(883, 637)
 
 [node name="Coins" type="Node2D" parent="." unique_id=2016201372]
 
@@ -140,6 +140,7 @@ vertical_alignment = 1
 
 [node name="StartDialog" type="CanvasLayer" parent="." unique_id=1834871105]
 layer = 2
+visible = false
 
 [node name="Dim" type="ColorRect" parent="StartDialog" unique_id=2007595150]
 anchors_preset = 15
@@ -150,6 +151,7 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.6)
 
 [node name="Box" type="Control" parent="StartDialog" unique_id=679628559]
+visible = false
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5

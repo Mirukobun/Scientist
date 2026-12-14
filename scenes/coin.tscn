@@ -1,33 +1,35 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3 uid="uid://5xnpgim4lbky"]
 
-[ext_resource type="Script" path="res://scripts/obstacle.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/tile_assets.png" id="2_sheet"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_intact"]
-atlas = ExtResource("2_sheet")
-region = Rect2(8, 192, 48, 64)
+[ext_resource type="Script" uid="uid://c8u6mik5jhlbt" path="res://scripts/obstacle.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://nv7a05f8qnpp" path="res://assets/tile_assets.png" id="2_sheet"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_broken"]
 atlas = ExtResource("2_sheet")
 region = Rect2(448, 192, 64, 64)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
-size = Vector2(40, 56)
+[sub_resource type="AtlasTexture" id="AtlasTexture_intact"]
+atlas = ExtResource("2_sheet")
+region = Rect2(8, 192, 48, 64)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_touch"]
-size = Vector2(52, 68)
+[sub_resource type="CircleShape2D" id="CircleShape2D_mek2u"]
+radius = 17.464249
 
-[node name="Coin" type="StaticBody2D"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_1di36"]
+radius = 23.021729
+
+[node name="Coin" type="StaticBody2D" unique_id=1916425123]
 script = ExtResource("1_script")
 broken_texture = SubResource("AtlasTexture_broken")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1016588857]
 texture = SubResource("AtlasTexture_intact")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("RectangleShape2D_body")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=95358814]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_mek2u")
 
-[node name="TouchArea" type="Area2D" parent="."]
+[node name="TouchArea" type="Area2D" parent="." unique_id=758846634]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TouchArea"]
-shape = SubResource("RectangleShape2D_touch")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TouchArea" unique_id=1995808249]
+position = Vector2(-1, 4)
+shape = SubResource("CircleShape2D_1di36")

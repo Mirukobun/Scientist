@@ -1,8 +1,16 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene format=3 uid="uid://cov8s5n1sdydx"]
 
-[ext_resource type="Script" path="res://scripts/dragon.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/characters/dragon.png" id="2_sheet"]
-[ext_resource type="AudioStream" path="res://assets/audio/snoring.mp3" id="3_snore"]
+[ext_resource type="Script" uid="uid://cndbtntfq4hy1" path="res://scripts/dragon.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://ba7bq4h6bimul" path="res://assets/characters/dragon.png" id="2_sheet"]
+[ext_resource type="AudioStream" uid="uid://cco0f27y4p1ns" path="res://assets/audio/snoring.mp3" id="3_snore"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_awake"]
+atlas = ExtResource("2_sheet")
+region = Rect2(1024, 276, 480, 220)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_half_awake"]
+atlas = ExtResource("2_sheet")
+region = Rect2(512, 276, 480, 220)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sleep0"]
 atlas = ExtResource("2_sheet")
@@ -16,16 +24,24 @@ region = Rect2(512, 22, 480, 220)
 atlas = ExtResource("2_sheet")
 region = Rect2(1024, 22, 480, 220)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_half_awake"]
-atlas = ExtResource("2_sheet")
-region = Rect2(512, 276, 480, 220)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_awake"]
-atlas = ExtResource("2_sheet")
-region = Rect2(1024, 276, 480, 220)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_dragon"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_awake")
+}],
+"loop": 0,
+"name": &"awake",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_half_awake")
+}],
+"loop": 0,
+"name": &"half_awake",
+"speed": 1.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_sleep0")
@@ -36,53 +52,38 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_sleep2")
 }],
-"loop": true,
+"loop": 1,
 "name": &"sleep",
 "speed": 3.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_half_awake")
-}],
-"loop": false,
-"name": &"half_awake",
-"speed": 1.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_awake")
-}],
-"loop": false,
-"name": &"awake",
-"speed": 1.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
-size = Vector2(200, 80)
+size = Vector2(295, 119)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_touch"]
-size = Vector2(216, 96)
+size = Vector2(316, 135)
 
-[node name="Dragon" type="StaticBody2D"]
+[node name="Dragon" type="StaticBody2D" unique_id=926234038]
 script = ExtResource("1_script")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-scale = Vector2(0.5, 0.5)
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1000341225]
+position = Vector2(51.27272, 23.5)
+scale = Vector2(0.71363634, 0.71363634)
 sprite_frames = SubResource("SpriteFrames_dragon")
 animation = &"sleep"
 autoplay = "sleep"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 6)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1898953814]
+position = Vector2(47.5, 25.5)
 shape = SubResource("RectangleShape2D_body")
 
-[node name="Snore" type="AudioStreamPlayer2D" parent="."]
+[node name="Snore" type="AudioStreamPlayer2D" parent="." unique_id=1713253761]
 stream = ExtResource("3_snore")
 autoplay = true
 max_distance = 400.0
 
-[node name="TouchArea" type="Area2D" parent="."]
+[node name="TouchArea" type="Area2D" parent="." unique_id=124520890]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TouchArea"]
-position = Vector2(0, 6)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TouchArea" unique_id=1250453838]
+position = Vector2(50, 25.5)
 shape = SubResource("RectangleShape2D_touch")
