@@ -140,7 +140,6 @@ vertical_alignment = 1
 
 [node name="StartDialog" type="CanvasLayer" parent="." unique_id=1834871105]
 layer = 2
-visible = false
 
 [node name="Dim" type="ColorRect" parent="StartDialog" unique_id=2007595150]
 anchors_preset = 15
@@ -151,7 +150,6 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.6)
 
 [node name="Box" type="Control" parent="StartDialog" unique_id=679628559]
-visible = false
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
