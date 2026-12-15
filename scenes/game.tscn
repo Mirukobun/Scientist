@@ -69,22 +69,49 @@ position = Vector2(380, 180)
 [node name="Rock2" parent="Rocks" unique_id=1347753865 instance=ExtResource("6_rock")]
 position = Vector2(420, 560)
 
+[node name="Rock5" parent="Rocks" unique_id=1816432758 instance=ExtResource("6_rock")]
+position = Vector2(765, 31)
+
+[node name="Rock6" parent="Rocks" unique_id=1094602918 instance=ExtResource("6_rock")]
+position = Vector2(70, 658)
+
+[node name="Rock7" parent="Rocks" unique_id=288330156 instance=ExtResource("6_rock")]
+position = Vector2(76, 70)
+
+[node name="Rock8" parent="Rocks" unique_id=818241401 instance=ExtResource("6_rock")]
+position = Vector2(566, 718)
+
 [node name="Rock3" parent="Rocks" unique_id=995742000 instance=ExtResource("6_rock")]
-position = Vector2(900, 170)
+position = Vector2(899, 217)
+
+[node name="Rock9" parent="Rocks" unique_id=1955952180 instance=ExtResource("6_rock")]
+position = Vector2(1149, 235)
 
 [node name="Rock4" parent="Rocks" unique_id=386210235 instance=ExtResource("6_rock")]
-position = Vector2(883, 637)
+position = Vector2(884, 662)
+
+[node name="Rock10" parent="Rocks" unique_id=1662352310 instance=ExtResource("6_rock")]
+position = Vector2(1182, 533)
 
 [node name="Coins" type="Node2D" parent="." unique_id=2016201372]
 
 [node name="Coin1" parent="Coins" unique_id=2093330816 instance=ExtResource("4_coin")]
 position = Vector2(240, 120)
 
+[node name="Coin5" parent="Coins" unique_id=1916425123 instance=ExtResource("4_coin")]
+position = Vector2(529, 152)
+
+[node name="Coin6" parent="Coins" unique_id=1966557827 instance=ExtResource("4_coin")]
+position = Vector2(968, 478)
+
+[node name="Coin7" parent="Coins" unique_id=1160577479 instance=ExtResource("4_coin")]
+position = Vector2(1040, 279)
+
 [node name="Coin2" parent="Coins" unique_id=1924193691 instance=ExtResource("4_coin")]
-position = Vector2(560, 470)
+position = Vector2(624, 546)
 
 [node name="Coin3" parent="Coins" unique_id=1222520026 instance=ExtResource("4_coin")]
-position = Vector2(760, 250)
+position = Vector2(295, 449)
 
 [node name="Coin4" parent="Coins" unique_id=1034277500 instance=ExtResource("4_coin")]
 position = Vector2(1050, 620)
@@ -94,8 +121,17 @@ position = Vector2(1050, 620)
 [node name="Armor1" parent="Armors" unique_id=1068953280 instance=ExtResource("5_armor")]
 position = Vector2(220, 600)
 
+[node name="Armor3" parent="Armors" unique_id=1870222311 instance=ExtResource("5_armor")]
+position = Vector2(707, 685)
+
 [node name="Armor2" parent="Armors" unique_id=800863785 instance=ExtResource("5_armor")]
 position = Vector2(1040, 110)
+
+[node name="Armor4" parent="Armors" unique_id=651273008 instance=ExtResource("5_armor")]
+position = Vector2(682, 227)
+
+[node name="Armor5" parent="Armors" unique_id=1370001188 instance=ExtResource("5_armor")]
+position = Vector2(213, 304)
 
 [node name="Dragon" parent="." unique_id=1073198729 instance=ExtResource("7_dragon")]
 position = Vector2(640, 360)
